@@ -1,0 +1,177 @@
+!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colorful CSS Grid Layout</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+        color: #fff;
+        padding: 16px;
+      }
+
+      /* Grid container */
+      .layout {
+        min-height: calc(100vh - 32px);
+        display: grid;
+        gap: 14px;
+
+        /* 2 columns: sidebar + main */
+        grid-template-columns: 260px 1fr;
+
+        /* 3 rows: header + content row + footer */
+        grid-template-rows: auto 1fr auto;
+
+        /* Named areas */
+        grid-template-areas:
+          "header header"
+          "sidebar main"
+          "footer footer";
+      }
+
+      /* Shared card style */
+      .panel {
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(3px);
+      }
+
+      header {
+        grid-area: header;
+        background: linear-gradient(120deg, #7c3aed, #2563eb, #06b6d4);
+      }
+
+      aside {
+        grid-area: sidebar;
+        background: linear-gradient(180deg, #f97316, #ef4444);
+      }
+
+      main {
+        grid-area: main;
+        background: linear-gradient(135deg, #22c55e, #14b8a6);
+      }
+
+      footer {
+        grid-area: footer;
+        background: linear-gradient(120deg, #ec4899, #8b5cf6);
+        text-align: center;
+      }
+
+      h1,
+      h2 {
+        margin-bottom: 10px;
+      }
+
+      p {
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+
+      .nav-list {
+        list-style: none;
+        margin-top: 12px;
+      }
+
+      .nav-list li {
+        margin-bottom: 10px;
+      }
+
+      .nav-list a {
+        display: block;
+        text-decoration: none;
+        color: white;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 10px 12px;
+        border-radius: 10px;
+        transition: 0.2s ease;
+      }
+
+      .nav-list a:hover {
+        background: rgba(255, 255, 255, 0.22);
+        transform: translateX(4px);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      /* Responsive: stack sidebar under header on small screens */
+      @media (max-width: 768px) {
+        .layout {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <header class="panel">
+        <h1>My Colorful Grid Layout</h1>
+        <p>Header area with a blue/purple gradient.</p>
+      </header>
+      <aside class="panel">
+        <h2>Sidebar</h2>
+        <p>Navigation / quick links</p>
+        <ul class="nav-list">
+          <li><a href="#">Dashboard</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">Reports</a></li>
+          <li><a href="#">Settings</a></li>
+        </ul>
+      </aside>
+
+      <main class="panel">
+        <h2>Main Content</h2>
+        <p>
+          This is the main content area. It expands to fill the remaining space
+          in the grid.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Card 1</h3>
+            <p>Stats or summary info</p>
+          </div>
+          <div class="card">
+            <h3>Card 2</h3>
+            <p>Another content block</p>
+          </div>
+          <div class="card">
+            <h3>Card 3</h3>
+            <p>More content here</p>
+          </div>
+        </div>
+      </main>
+
+      <footer class="panel">
+        <p>Footer area • © 2026</p>
+      </footer>
+    </div>
+  </body>
+</html>
